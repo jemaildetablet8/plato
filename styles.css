@@ -123,3 +123,30 @@ progress { width: 100%; height: 6px; accent-color: var(--tint); }
 #toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 92px); transform: translateX(-50%); background: var(--text); color: var(--bg); border-radius: 22px; padding: 11px 18px; font-size: 15px; opacity: 0; pointer-events: none; transition: opacity .2s; width: max-content; max-width: calc(100vw - 32px); }
 #toast.on { opacity: 1; }
 @media (max-width: 350px) { .summary { grid-template-columns: 1fr; justify-items: center; } .macros { width: 100%; } }
+
+/* Versión 2 */
+textarea { width: 100%; font: inherit; color: inherit; border: 0; border-radius: 14px; background: var(--card); padding: 12px 14px; margin-bottom: 10px; resize: vertical; min-height: 88px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+#sheet-body .btn + .btn, form + .btn { margin-top: 10px; }
+#sheet-body .two .btn { margin-top: 0; }
+.btn.danger { color: var(--red); }
+.shotbox { position: relative; }
+.shotbox .round { position: absolute; top: 10px; right: 10px; }
+.row > svg { width: 16px; height: 16px; color: var(--muted); flex: none; }
+.fav { text-align: left; min-height: 44px; }
+.step { width: 44px; height: 44px; border-radius: 50%; background: var(--fill); font-size: 22px; flex: none; }
+.step:disabled { opacity: .35; }
+.titlebar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.titlebar input { flex: 1; min-width: 0; border: 0; background: none; font-size: 22px; font-weight: 700; min-height: 44px; padding: 0 4px; }
+.star { width: 44px; height: 44px; display: grid; place-items: center; color: var(--muted); flex: none; }
+.star svg { width: 26px; height: 26px; }
+.star.on { color: var(--c); }
+.star.on svg { fill: currentColor; }
+.ask { background: var(--card); border-left: 4px solid var(--c); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+input.g { width: 64px; border: 0; border-radius: 10px; background: var(--fill); text-align: center; min-height: 40px; }
+label.row input.radio { width: 22px; height: 22px; min-height: 0; flex: none; accent-color: var(--tint); }
+.chart { width: 100%; display: block; }
+.chart text { fill: var(--muted); stroke: none; font-size: 11px; }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .line { stroke: var(--tint); stroke-width: 2.500; }
+.chart circle { fill: var(--tint); stroke: var(--card); stroke-width: 2; }

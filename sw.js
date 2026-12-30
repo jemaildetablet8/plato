@@ -1,13 +1,13 @@
 // Guarda la app para que abra sin conexión. Con internet siempre usa la última versión.
-const CACHE = 'plato-1';
-const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'foods.js', 'nutrition.js', 'vision.js', 'embeddings.json', 'manifest.json', 'icons/icon-180.png', 'icons/icon-192.png'];
+const CACHE = 'plato-2';
+const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'foods.js', 'nutrition.js', 'scan.js', 'config.js', 'manifest.json', 'icons/icon-180.png', 'icons/icon-192.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  // Solo borra versiones viejas de la app; la caché del modelo de IA es de transformers.js.
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('plato-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  // También borra los 90 MB de la IA antigua (transformers-cache).
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => (k.startsWith('plato-') && k !== CACHE) || k === 'transformers-cache').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
